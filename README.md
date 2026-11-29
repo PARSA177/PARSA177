@@ -1,21 +1,21 @@
 # Hi, I'm Parsa Tavana 👋
 
-**Python & AI Developer | Backend Development, Multi-Agent Workflows & System Design**
+**Python Developer | Django Backend Development | AI Workflows & System Design**
 
 I build Python applications, work on Django backends, and design AI workflows that define what each agent does, what data it receives, and how its output is checked. My interests include OCR, computer vision, machine learning, and lightweight language models.
 
 ## Featured Project
 
-### AA-ITS — Adaptive Learning System · Architecture Draft
+### AA-ITS — Adaptive Math Learning System · Architecture & Local Prototypes
 
-AA-ITS is a proposed adaptive learning system for school mathematics. Its modular design separates the **System**, which manages content, question generation, and learning activities, from the **Library**, which tracks learning evidence, analyzes progress, and proposes personalized support.
+I'm designing AA-ITS, an early-stage EdTech project for adaptive high-school math learning. The architecture separates the **System**, which owns content, question generation, and access decisions, from the **Library**, which interprets learning evidence and derives progress reports.
 
-- **Question generation and review:** Design math questions from versioned source material, check calculations and answer options, and send SVG-based questions through an independent review step before publication.
-- **AI workflow and agent design:** Define separate roles for generation, review, tutoring, and learner analysis. Give each role only the context it needs. Models can propose updates; a separate application service validates and applies authorized changes.
-- **Data and backend architecture:** Document versioned JSON Schema contracts, event ordering, duplicate-safe processing, evidence lineage, and controlled updates. The design also covers stale-data invalidation, migration, and recovery.
-- **Automation and validation:** The package includes Python contract validators and synthetic test runners, plus a Node.js/Playwright toolchain for rendering Mermaid diagrams to SVG and PNG. The handoff reports **73 reference contract checks** and **110 synthetic context-and-decision-basis cases** passed.
+- **Question generation and evidence tracking:** The design uses versioned source material, independent question review, and JSON Schema contracts. It traces which reports may need review when a source or answer key changes.
+- **Rating prototype:** The Python Library design uses **Glicko‑2** as the basis for a period-based rating engine. The numerical core is separate from educational rules about which answers count as independent evidence. A second, Decimal-based calculation reproduced the local example; rating and volatility still differ from the published example at the stated tolerances.
+- **Dashboard architecture:** The target stack uses **Python** for the Library, **PostgreSQL** for versioned storage, and **Node.js** to render authorized report views. Reopening the dashboard does not recalculate ratings or create learning evidence. The dashboard design distinguishes a measured zero from missing data.
+- **Local validation:** The handoff records nine synthetic report-card cases checked with Python and Node.js and six source-tracing cases checked with in-memory SQLite. The package audit checks file integrity and replays these fixed examples; it does not validate a live deployment.
 
-**Status:** Architecture draft with validation tooling; product acceptance tests and live model integrations were not run in this handoff.
+**Status:** The Library stack note (r6) and school-review package (r8) document the architecture and local prototypes. Live PostgreSQL and dashboard integration have not been tested in this handoff. Human review is pending, and product acceptance tests have not been run.
 
 ## Skills
 
